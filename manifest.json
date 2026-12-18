@@ -1,0 +1,28 @@
+{
+  "name": "브레이크: 오버로드 (BREAK: OVERLOAD)",
+  "short_name": "BREAK:OVERLOAD",
+  "description": "1인칭 리얼 2.5D 하이브리드 보스 러시 액션 게임 — 5인의 영웅 vs 보이드 아비터",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#040712",
+  "theme_color": "#050814",
+  "lang": "ko",
+  "categories": ["games", "action"],
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
