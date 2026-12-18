@@ -1,25 +1,19 @@
-const CACHE_NAME = 'break-overload-v3-3';
+const CACHE_NAME = 'break-overload-v4-0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
-  './arena_bg.png',
-  './boss_p1.png',
-  './boss_p2.png',
-  './boss_atk.png',
-  './boss_slam.png',
-  './boss_dash.png',
-  './hero_kai_back.png',
-  './hero_nova_back.png',
-  './hero_titan_back.png',
-  './hero_jin_back.png',
-  './hero_selena_back.png'
+  './arena_bg.png'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const url of ASSETS) {
+        try { await cache.add(url); } catch {}
+      }
+    })
   );
   self.skipWaiting();
 });
@@ -36,19 +30,23 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith('index.html') || url.pathname.endsWith('/')) {
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('/') || url.pathname.endsWith('sw.js')) {
     e.respondWith(
       fetch(e.request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+          }
           return res;
         })
-        .catch(() => caches.match(e.request))
+        .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
-  e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
-  );
+  if (url.origin === location.origin) {
+    e.respondWith(
+      caches.match(e.request).then((cached) => cached || fetch(e.request))
+    );
+  }
 });
