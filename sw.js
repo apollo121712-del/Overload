@@ -1,4 +1,4 @@
-const CACHE_NAME = 'break-overload-v3-1';
+const CACHE_NAME = 'break-overload-v3-2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   './boss_p1.png',
   './boss_p2.png',
   './boss_atk.png',
+  './boss_slam.png',
+  './boss_dash.png',
   './vm_kai.png',
   './vm_nova.png',
   './vm_titan.png',
