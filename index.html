@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>브레이크: 오버로드 V4.3 · 포토 스프라이트 3D 보스 러시</title>
+<title>브레이크: 오버로드 V4.4 · 포토 스프라이트 3D 보스 러시</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
@@ -293,6 +293,21 @@
   .t-btn.pressed { transform: scale(0.89); filter: brightness(1.38); }
   .t-skill { width: 56px; height: 56px; font-size: 10px; line-height: 1.1; }
   .t-skill small { font-size: 8px; color: #cbd5e1; font-weight: 700; margin-top: 1px; }
+  #cutin { position:absolute; inset:0; pointer-events:none; z-index:40; overflow:hidden; opacity:0; }
+  #cutin.show { animation: cutinRoot 0.95s ease-out both; }
+  #cutin-band { position:absolute; left:-20%; right:-20%; top:32%; height:34%; transform:skewY(-4deg);
+    background:linear-gradient(90deg, transparent, rgba(2,6,18,0.88) 18%, rgba(2,6,18,0.88) 82%, transparent);
+    border-top:2px solid var(--cutin-col,#22d3ee); border-bottom:2px solid var(--cutin-col,#22d3ee); }
+  #cutin-img { position:absolute; right:6%; bottom:8%; height:88%; filter:drop-shadow(0 0 26px var(--cutin-col,#22d3ee)); }
+  #cutin.show #cutin-img { animation: cutinImg 0.95s cubic-bezier(.16,1.2,.3,1) both; }
+  #cutin-txt { position:absolute; left:7%; top:40%; transform:skewX(-8deg); }
+  #cutin.show #cutin-txt { animation: cutinTxt 0.95s cubic-bezier(.16,1.2,.3,1) both; }
+  #cutin-name { font-size:clamp(30px,6vw,58px); font-weight:900; color:#fff; letter-spacing:2px;
+    text-shadow:0 0 18px var(--cutin-col,#22d3ee), 3px 3px 0 rgba(0,0,0,.6); }
+  #cutin-skill { font-size:clamp(17px,3.2vw,30px); font-weight:800; color:var(--cutin-col,#22d3ee); letter-spacing:4px; }
+  @keyframes cutinRoot { 0%{opacity:0} 10%{opacity:1} 78%{opacity:1} 100%{opacity:0} }
+  @keyframes cutinImg { 0%{transform:translateX(46vw) scale(1.12)} 22%{transform:translateX(0) scale(1)} 82%{transform:translateX(-1.5vw)} 100%{transform:translateX(-7vw); opacity:0} }
+  @keyframes cutinTxt { 0%{transform:translateX(-46vw) skewX(-8deg)} 22%{transform:translateX(0) skewX(-8deg)} 82%{transform:translateX(1vw) skewX(-8deg)} 100%{transform:translateX(6vw) skewX(-8deg); opacity:0} }
   .t-skill.atk1 { right: 4px; bottom: 6px; width: 78px; height: 78px; font-size: 13px; border-color: rgba(56,189,248,0.9); background: radial-gradient(circle at 35% 25%, rgba(6,182,212,0.62), rgba(8,47,73,0.9)); box-shadow: 0 0 24px rgba(34,211,238,0.35); }
   .t-skill.slide { right: 92px; bottom: 4px; width: 62px; height: 62px; font-size: 10.5px; border-color: rgba(34,211,238,0.88); background: radial-gradient(circle at 35% 25%, rgba(14,165,233,0.48), rgba(12,74,110,0.88)); box-shadow: 0 0 18px rgba(34,211,238,0.26); }
   .t-skill.jump { right: 164px; bottom: 8px; width: 58px; height: 58px; font-size: 10.5px; border-color: rgba(52,211,153,0.8); background: radial-gradient(circle at 35% 25%, rgba(16,185,129,0.44), rgba(6,78,59,0.85)); }
@@ -345,7 +360,7 @@
   <div id="rotate-overlay">
     <div class="phone-icon"></div>
     <h2 style="font-size:21px;">가로 화면으로 돌려주세요</h2>
-    <p style="font-size:13px; color:var(--muted); max-width:290px;">브레이크: 오버로드 V4.3 풀 3D 보스전은 가로 모드에 최적화되어 있습니다.</p>
+    <p style="font-size:13px; color:var(--muted); max-width:290px;">브레이크: 오버로드 V4.4 풀 3D 보스전은 가로 모드에 최적화되어 있습니다.</p>
     <div style="display:flex; gap:8px;">
       <button class="btn-primary btn-md" onclick="lockLandscapeFullscreen()">가로 전체화면</button>
       <button class="btn-ghost btn-md" onclick="document.body.classList.add('allow-portrait')">그대로 계속</button>
@@ -355,7 +370,7 @@
   <!-- 1. 로딩 -->
   <section id="loading-screen" class="screen bg-cyber active">
     <img class="load-icon" src="./icon.png" alt="아이콘" onerror="this.style.display='none'">
-    <div class="load-kicker">PHOTO SPRITE ENGINE · V4.3</div>
+    <div class="load-kicker">PHOTO SPRITE ENGINE · V4.4</div>
     <div class="load-title">BREAK : OVERLOAD</div>
     <div id="load-status" style="font-size:12px; color:#cbd5e1;">포토 스프라이트 &amp; 아레나 엔진 초기화 중...</div>
     <div class="load-bar-wrap"><div id="load-bar" class="load-bar"></div></div>
@@ -370,7 +385,7 @@
         <div class="auth-brand-row">
           <img src="./icon.png" alt="BREAK OVERLOAD" onerror="this.style.display='none'">
           <div>
-            <div class="brand-kicker">PHOTO SPRITE ACTION · V4.3</div>
+            <div class="brand-kicker">PHOTO SPRITE ACTION · V4.4</div>
             <div class="brand-title">브레이크: 오버로드</div>
           </div>
         </div>
@@ -420,7 +435,7 @@
         <div class="preview-wrap" id="preview-wrap">
           <canvas id="previewCanvas"></canvas>
           <div class="preview-label" id="preview-label"></div>
-          <div class="preview-tag">V4.3 · PHOTO SPRITE</div>
+          <div class="preview-tag">V4.4 · PHOTO SPRITE</div>
           <div class="preview-hint">↔ 드래그하여 360° 회전</div>
         </div>
         <div class="stat-row" id="hero-stats"></div>
@@ -488,6 +503,7 @@
     </div>
 
     <div id="combo-box"><div id="combo-num">0</div><div id="combo-lbl">HITS</div></div>
+    <div id="cutin"><div id="cutin-band"></div><img id="cutin-img" alt=""><div id="cutin-txt"><div id="cutin-name"></div><div id="cutin-skill"></div></div></div>
     <div id="alert-pill">⚠️ 경고</div>
     <div id="banner-text" class="banner-text"></div>
 
@@ -822,7 +838,7 @@
     mark('bossRig', true, '보이드 아비터 3D 메카 ✓');
     mark('arena', true, ASSETS.arena ? '3D 사이버 아레나 ✓' : '3D 프로시저럴 아레나 ✓');
     document.getElementById('load-bar').style.width = '100%';
-    document.getElementById('load-status').textContent = 'V4.3 포토 스프라이트 엔진 준비 완료!';
+    document.getElementById('load-status').textContent = 'V4.4 포토 스프라이트 엔진 준비 완료!';
     document.getElementById('load-skip').style.display = 'inline-block';
     setTimeout(enterAfterLoad, 320);
   }
@@ -994,7 +1010,7 @@
       box.appendChild(slCard);
     } else {
       const appRow = document.createElement('div'); appRow.className = 'file-row';
-      appRow.innerHTML = `<div><b>📲 브레이크: 오버로드 V4.3 앱 설치</b><div style="font-size:10px; color:#94a3b8;">풀 3D 오프라인 캐시 · 전체화면 홈 아이콘 실행</div></div><button class="btn-install btn-sm" onclick="triggerInstallApp()">설치 안내</button>`;
+      appRow.innerHTML = `<div><b>📲 브레이크: 오버로드 V4.4 앱 설치</b><div style="font-size:10px; color:#94a3b8;">풀 3D 오프라인 캐시 · 전체화면 홈 아이콘 실행</div></div><button class="btn-install btn-sm" onclick="triggerInstallApp()">설치 안내</button>`;
       box.appendChild(appRow);
       [
         ['Three.js r128 WebGL 풀 3D 엔진', engineStatus.three],
@@ -1012,7 +1028,7 @@
 
 
   /* =========================================================
-     6. V4.3 시안 사진 포토 스프라이트 · 무기 20종 · 스프라이트 액션 모션
+     6. V4.4 시안 사진 포토 스프라이트 · 무기 20종 · 스프라이트 액션 모션
   ========================================================= */
   const lerp = (a, b, t) => a + (b - a) * Math.min(1, Math.max(0, t));
   const dampVal = (cur, tgt, speed, dt) => cur + (tgt - cur) * (1 - Math.exp(-speed * dt));
@@ -1032,7 +1048,7 @@
   }
 
   /* =========================================================
-     V4.3 포토 스프라이트 리그 — 시안 사진 그대로의 캐릭터
+     V4.4 포토 스프라이트 리그 — 시안 사진 그대로의 캐릭터
      로비: 앞모습 / 전투: 영웅 뒷모습 + 보스 앞모습
      ========================================================= */
   const SPRITE_ASPECT = {
@@ -1077,13 +1093,13 @@
     const glowCol = wLv >= 10 ? '#f43f5e' : (wLv >= 5 ? '#fde047' : wDef.color);
     const weaponGlow = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.13 + wLv * 0.012, 0),
-      mkNeonMat(new THREE.Color(glowCol).getHex(), 2.4)
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(glowCol).getHex() })
     );
     weaponGlow.position.set(height * 0.3, height * 0.58, -0.35);
     root.add(weaponGlow);
     const weaponRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.24 + wLv * 0.014, 0.022, 8, 24),
-      mkNeonMat(new THREE.Color(glowCol).getHex(), 2.0, 0.85)
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(glowCol).getHex(), transparent: true, opacity: 0.85 })
     );
     weaponRing.position.copy(weaponGlow.position);
     root.add(weaponRing);
@@ -1168,13 +1184,13 @@
       const d = rig.atkDir || 1;
       if (rig.atkStyle === 'spinSlash' || rig.atkStyle === 'slideStrike' || rig.atkStyle === 'spinKick') {
         spinY = prog * Math.PI * 2 * d;
-        lungeZ = -swing * 0.55;
-        bobY += swing * 0.22;
+        lungeZ = -swing * 0.9;
+        bobY += swing * 0.3;
       } else if (rig.atkStyle === 'gun') {
         tiltX = -swing * 0.14; lungeZ = swing * 0.18;
         scaleX = 1 + swing * 0.04;
       } else if (rig.atkStyle === 'punch') {
-        tiltZ = -d * swing * 0.3; lungeZ = -swing * 0.6;
+        tiltZ = -d * swing * 0.42; lungeZ = -swing * 0.95;
         scaleX = 1 + swing * 0.07; scaleY = 1 - swing * 0.04;
       } else if (rig.atkStyle === 'heavy') {
         tiltX = prog < 0.34 ? -0.24 : 0.3;
@@ -1184,7 +1200,7 @@
         bobY += swing * 0.42; tiltX = -swing * 0.16;
         scaleX = scaleY = 1 + swing * 0.06;
       } else {
-        tiltZ = d * swing * 0.34; lungeZ = -swing * 0.5;
+        tiltZ = d * swing * 0.46; lungeZ = -swing * 0.85; bobY += swing * 0.12;
         scaleX = 1 + swing * 0.05;
       }
     }
@@ -1456,7 +1472,7 @@
   let floorMat = null, fog = null, skyMat = null, rimLight = null;
   let bossRig = null, bossShadowMesh = null, bossGhosts = [];
   let heroRig = null, heroShadowMesh = null, heroGhosts = [];
-  let rainSys = null, emberSys = null, beaconMeshes = [], searchlights = [], conduitMats = [], monoliths = [];
+  let rainSys = null, emberSys = null, beaconMeshes = [], searchlights = [], conduitMats = [], monoliths = [], pylons = [];
 
   function createWetSteelTextures() {
     const size = 512;
@@ -1538,8 +1554,9 @@
     for (let i = 0; i < 12; i++) {
       const ang = (i / 12) * Math.PI * 2, px = Math.cos(ang) * 21, pz = Math.sin(ang) * 21;
       const hP = 15 + (i % 3) * 4;
-      const pyl = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.15, hP, 6), pylonMat);
-      pyl.position.set(px, hP * 0.46, pz); scene.add(pyl);
+      const pyl = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.15, hP, 6), pylonMat.clone());
+      pyl.material.transparent = true;
+      pyl.position.set(px, hP * 0.46, pz); scene.add(pyl); pylons.push(pyl);
       const stripM = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
       const strip = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 12, 6), stripM);
       strip.position.set(Math.cos(ang) * 20.1, 6.2, Math.sin(ang) * 20.1);
@@ -1600,8 +1617,12 @@
     heroShadowMesh.rotation.x = -Math.PI * 0.5; heroShadowMesh.position.y = 0.04; scene.add(heroShadowMesh);
 
     for (let i = 0; i < 6; i++) {
-      const hg = makeGhostSilhouette(0.62, 3.4, 0x22d3ee);
-      scene.add(hg.mesh); heroGhosts.push(hg);
+      const gMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, alphaTest: 0.06, side: THREE.DoubleSide, depthWrite: false });
+      const gPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3.6), gMat);
+      gPlane.position.y = 1.8;
+      const gGrp = new THREE.Group(); gGrp.add(gPlane); gGrp.visible = false;
+      scene.add(gGrp);
+      heroGhosts.push({ mesh: gGrp, mat: gMat, plane: gPlane, life: 0, maxLife: 0.28 });
     }
 
     resizeBattle();
@@ -1612,6 +1633,14 @@
     if (heroRig) scene.remove(heroRig.root);
     heroRig = buildHero3D(hid, wepId, wLv);
     scene.add(heroRig.root);
+    heroGhosts.forEach(g => {
+      if (g.plane) {
+        g.mat.map = charTexture(`assets/${hid}-back.webp`);
+        g.mat.needsUpdate = true;
+        g.plane.scale.x = (SPRITE_ASPECT[hid] * heroRig.height) / 2.3;
+        g.plane.scale.y = heroRig.height / 3.6;
+      }
+    });
   }
 
   function spawnHeroGhost(colorHex = 0x22d3ee) {
@@ -1622,7 +1651,7 @@
     slot.mesh.rotation.y = heroRig.root.rotation.y;
     slot.mesh.rotation.z = player.slideT > 0 ? player.slideSide * 0.35 : 0;
     slot.mesh.scale.set(1, player.slideT > 0 ? 0.55 : 1, 1);
-    slot.mesh.visible = true; slot.life = 0.28; slot.maxLife = 0.28;
+    slot.mesh.visible = true; slot.life = 0.34; slot.maxLife = 0.34;
   }
 
   function spawnBossGhost(colorHex = 0xff3355) {
@@ -1663,7 +1692,7 @@
      9. 전투 엔진 + 스킬별 3D 전용 투사체·충격파·지면 균열 이펙트
   ========================================================= */
   let battleState = 'idle', rafId = null, lastTs = 0;
-  let matchTime = 0, hitStop = 0, slowMo = 0, shakeMag = 0, fovKick = 0;
+  let matchTime = 0, hitStop = 0, slowMo = 0, shakeMag = 0, fovKick = 0, camZoom = 0, camSwing = 0;
   let impactFlash = 0, parryFlash = 0, dodgeFlash = 0, dmgVignette = 0, darkOverlay = 0, p2Blend = 0, bannerTimer = 0;
   let hpGhost = 100, bossGhost = 100, comboCount = 0, comboTimer = 0, runParries = 0, runDodges = 0, runMaxCombo = 0;
   let camPosX = 0, camPosY = 4.6, camPosZ = 19.5, camLookX = 0, camLookY = 3.8, camLookZ = 2.0, camRoll = 0;
@@ -1725,9 +1754,9 @@
     };
 
     fxSlashes = []; fxStars = []; fxTexts = []; fxRings = []; fxSparks = [];
-    matchTime = 0; hitStop = 0; slowMo = 0; shakeMag = 0; fovKick = 0;
+    matchTime = 0; hitStop = 0; slowMo = 0; shakeMag = 0; fovKick = 0; camZoom = 0; camSwing = 0;
     impactFlash = 0; parryFlash = 0; dodgeFlash = 0; dmgVignette = 0; darkOverlay = 0; p2Blend = 0;
-    hpGhost = 100; bossGhost = 100; comboCount = 0; comboTimer = 0; runParries = 0; runDodges = 0; runMaxCombo = 0;
+    hpGhost = 100; bossGhost = 100; comboCount = 0; comboTimer = 0; { const cn=document.getElementById('combo-num'); if(cn) cn.textContent='0'; const cb2=document.getElementById('combo-box'); if(cb2) cb2.classList.remove('show'); } runParries = 0; runDodges = 0; runMaxCombo = 0;
     starOrbCharges = 0; starOrbTimer = 0;
     camPosX = 0.8; camPosY = 4.5; camPosZ = 19.2; camLookX = 0; camLookY = 3.8; camLookZ = 1.5; camRoll = 0;
     battleState = 'playing';
@@ -1737,7 +1766,7 @@
     document.getElementById('hud-hero-name').style.color = h.color;
     document.getElementById('pause-ov').classList.remove('show');
     document.getElementById('result-ov').classList.remove('show');
-    showBanner('VOID ARBITER · V4.3', 1.35);
+    showBanner('VOID ARBITER · V4.4', 1.35);
     lastTs = performance.now();
     if (!rafId) rafId = requestAnimationFrame(gameLoop);
   };
@@ -1874,6 +1903,7 @@
     hitStop = Math.max(hitStop, stopDur);
     shakeMag = Math.max(shakeMag, opts.shake ?? (isCrit || opts.heavy ? 0.38 : 0.14));
     fovKick = Math.max(fovKick, opts.heavy || isCrit ? 4.2 : 1.4);
+    camZoom = Math.max(camZoom, isCrit ? 1.9 : (opts.heavy ? 1.45 : 0.75));
     if (isCrit || opts.heavy) { impactFlash = Math.max(impactFlash, 0.26); buzz(isCrit ? 22 : 14); } else buzz(9);
 
     spawnImpactStar(isCrit ? '#fde047' : (opts.color || player.effColor), isCrit ? 1.4 : (opts.heavy ? 1.15 : 0.85));
@@ -2025,6 +2055,17 @@
   }
 
   /* 5인 영웅 스킬 + 콤보별 3D 관절 모션 + 전용 투사체 */
+  function showCutin(hid, skillName) {
+    const el = document.getElementById('cutin');
+    if (!el || typeof SPRITE_DATA === 'undefined') return;
+    const h = HEROES[hid];
+    el.style.setProperty('--cutin-col', h.color);
+    document.getElementById('cutin-img').src = SPRITE_DATA[hid + '-front'];
+    document.getElementById('cutin-name').textContent = h.name;
+    document.getElementById('cutin-skill').textContent = skillName;
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  }
+
   function triggerSkill(slot) {
     unlockAudio();
     if (!player || battleState !== 'playing' || boss.defeated) return;
@@ -2096,6 +2137,7 @@
         (w.triBolt ? [-1.5, 0, 1.5] : [0]).forEach(ox => spawn3DOrb(pp, { x:bt.x+rx*ox, y:bt.y, z:bt.z+rz*ox }, new THREE.Color(player.effColor).getHex(), 38, w.triBolt?0.58:1.05, false, 0.36, 'bolt'));
       }
     } else if (slot === 'atk2') {
+      camSwing = (Math.random() > 0.5 ? 1 : -1) * 1.9; camZoom = Math.max(camZoom, 1.15);
       player.lunge = 1.05;
       if (id === 'kai') { triggerHeroAtkAnim('spinSlash', 0.28, 1, true, player.effColor); playSfx('swing','blade'); spawnScreenSlash(0.05, player.effColor, 1.5); spawn3DOrb(pp, bt, 0x22d3ee, 42, 1.95, false, 0.95, 'crescent'); }
       else if (id === 'nova') { player.lunge = -0.7; triggerHeroAtkAnim('gun', 0.24, 1, false); playSfx('boom'); for(let i=-2;i<=2;i++) spawn3DOrb(pp,{x:bt.x+rx*i*1.2,y:bt.y,z:bt.z+rz*i*1.2},0xff9933,48,0.58,false,0.28,'bolt'); }
@@ -2103,6 +2145,7 @@
       else if (id === 'jin') { triggerHeroAtkAnim('punch', 0.28, 1, true, '#fbbf24'); playSfx('boom'); spawn3DOrb(pp, bt, 0xfbbf24, 40, 2.1, false, 0.85, 'qiWave'); }
       else if (id === 'selena') { triggerHeroAtkAnim('magic', 0.3, 1, false); playSfx('shoot','magic'); boss.slowT = w.iceBoost ? 4.2 : 3.0; spawn3DOrb(pp, bt, 0x38bdf8, 46, w.iceBoost?2.4:1.85, false, 0.72, 'iceLance'); }
     } else if (slot === 'sk1') {
+      camSwing = (Math.random() > 0.5 ? 1 : -1) * 2.4; camZoom = Math.max(camZoom, 1.5); showCutin(id, sDef.name);
       player.invuln = 0.48; fovKick = 8;
       spawnHeroGhost(new THREE.Color(player.effColor).getHex());
       if (id === 'nova' || id === 'selena') {
@@ -2135,6 +2178,7 @@
     playSfx('ult'); buzz(65);
     spawn3DShockwave({ x: player.x, y: player.y + 2.0, z: player.z }, new THREE.Color(HEROES[id].color).getHex(), 8.5, 0.42);
     showBanner(`${HEROES[id].name} · ${HEROES[id].skills[4].name}!`, 1.25);
+    showCutin(id, HEROES[id].skills[4].name); camZoom = 2.1;
     if (id === 'kai') player.ultSeq = { kind:'kai', hitsLeft:8, t:0.08 };
     else if (id === 'nova') { spawn3DVerticalBeam(boss.x, boss.z, 0xfde047, 2.2, 1.05); player.ultSeq = { kind:'nova', hitsLeft:7, t:0.09 }; }
     else if (id === 'titan') { player.vy = 13; player.grounded = false; player.ultSeq = { kind:'titan', hitsLeft:1, t:0.44 }; }
@@ -2368,6 +2412,8 @@
     if (slowMo > 0) { slowMo -= dt; dt *= 0.36; }
 
     shakeMag = Math.max(0, shakeMag - dt * 2.2);
+    camZoom = Math.max(0, camZoom - dt * 4.6);
+    camSwing += (0 - camSwing) * Math.min(1, dt * 3.2);
     fovKick = Math.max(0, fovKick - dt * 26);
     impactFlash = Math.max(0, impactFlash - dt * 3.0);
     parryFlash = Math.max(0, parryFlash - dt * 2.6);
@@ -2505,7 +2551,7 @@
       if (pt.life <= 0) { scene.remove(pt.mesh); particles3D.splice(i, 1); }
     }
     bossGhosts.forEach(g => { if (g.life > 0) { g.life -= dt; g.mat.opacity = Math.max(0, (g.life / g.maxLife) * 0.42); if (g.life <= 0) g.mesh.visible = false; } });
-    heroGhosts.forEach(g => { if (g.life > 0) { g.life -= dt; g.mat.opacity = Math.max(0, (g.life / g.maxLife) * 0.5); if (g.life <= 0) g.mesh.visible = false; } });
+    heroGhosts.forEach(g => { if (g.life > 0) { g.life -= dt; g.mat.opacity = Math.max(0, (g.life / g.maxLife) * 0.62); if (g.life <= 0) g.mesh.visible = false; } });
     for (let i = fxSlashes.length - 1; i >= 0; i--) { fxSlashes[i].life -= dt; if (fxSlashes[i].life <= 0) fxSlashes.splice(i, 1); }
     for (let i = fxStars.length - 1; i >= 0; i--) { fxStars[i].life -= dt; if (fxStars[i].life <= 0) fxStars.splice(i, 1); }
     for (let i = fxRings.length - 1; i >= 0; i--) { fxRings[i].life -= dt; if (fxRings[i].life <= 0) fxRings.splice(i, 1); }
@@ -2518,23 +2564,25 @@
       const { fx: fvx, fz: fvz, rx, rz, dist } = getForwardRight();
 
       // 다이내믹 3인칭 어깨 너머 백뷰 + 필살기 시네마틱 오빗 앵글
-      const camDist = player.ultSeq ? 5.2 : (player.slideT > 0 ? 7.9 : (dist < 8.5 ? 7.5 : 6.7));
+      const camDist = Math.max(3.9, (player.ultSeq ? 5.2 : (player.slideT > 0 ? 7.9 : (dist < 8.5 ? 7.5 : 6.7))) - camZoom);
       const camH = (player.slideT > 0 ? 2.85 : 4.35) + player.y * 0.55;
-      const shoulderOff = player.ultSeq ? Math.sin(matchTime * 4.5) * 3.2 : 0.75;
+      const shoulderOff = (player.ultSeq ? Math.sin(matchTime * 4.5) * 3.2 : 0.75) + camSwing;
       const targetCamX = player.x - fvx * camDist + rx * shoulderOff;
       const targetCamZ = player.z - fvz * camDist + rz * shoulderOff;
-      camPosX += (targetCamX - camPosX) * 0.16;
-      camPosY += (camH - camPosY) * 0.16;
-      camPosZ += (targetCamZ - camPosZ) * 0.16;
+      const camLerp = camZoom > 0.25 ? 0.34 : 0.16;
+      camPosX += (targetCamX - camPosX) * camLerp;
+      camPosY += (camH - camPosY) * camLerp;
+      camPosZ += (targetCamZ - camPosZ) * camLerp;
 
-      const targetLookX = boss.x * 0.74 + player.x * 0.26;
+      const lookW = Math.min(0.92, 0.74 + camZoom * 0.09);
+      const targetLookX = boss.x * lookW + player.x * (1 - lookW);
       const targetLookY = Math.max(2.6, boss.y * 0.68 + 3.85);
-      const targetLookZ = boss.z * 0.74 + player.z * 0.26;
+      const targetLookZ = boss.z * lookW + player.z * (1 - lookW);
       camLookX += (targetLookX - camLookX) * 0.16;
       camLookY += (targetLookY - camLookY) * 0.16;
       camLookZ += (targetLookZ - camLookZ) * 0.16;
 
-      const targetRoll = player.slideT > 0 ? -player.slideSide * 0.08 : 0;
+      const targetRoll = (player.slideT > 0 ? -player.slideSide * 0.08 : 0) + camSwing * 0.028;
       camRoll += (targetRoll - camRoll) * 0.2;
 
       const sX = (Math.random() - 0.5) * shakeMag, sY = (Math.random() - 0.5) * shakeMag;
@@ -2581,6 +2629,11 @@
         sl.material.color.copy(new THREE.Color(0x38bdf8).lerp(new THREE.Color(0xff3322), p2Blend));
       });
       beaconMeshes.forEach((b, i) => { b.visible = Math.sin(matchTime * 4.2 + i) > 0; });
+      pylons.forEach(p => {
+        const dx = p.position.x - camera.position.x, dz = p.position.z - camera.position.z;
+        const d2 = dx * dx + dz * dz;
+        p.material.opacity = d2 < 30 ? 0.12 : (d2 < 90 ? 0.45 : 1);
+      });
       monoliths.forEach((m, i) => { m.position.y = m.userData.baseY + Math.sin(matchTime * 0.9 + i) * 1.4; m.rotation.y += dt * 0.25; });
 
       if (rainSys) {
