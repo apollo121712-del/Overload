@@ -1,4 +1,4 @@
-const CACHE_NAME = 'break-overload-v4-4-1';
+const CACHE_NAME = 'break-overload-v4-5';
 const ASSETS = [
   './',
   './index.html',
