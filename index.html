@@ -294,14 +294,14 @@
   .t-skill { width: 56px; height: 56px; font-size: 10px; line-height: 1.1; }
   .t-skill small { font-size: 8px; color: #cbd5e1; font-weight: 700; margin-top: 1px; }
   #cutin { position:absolute; inset:0; pointer-events:none; z-index:40; overflow:hidden; opacity:0; }
-  #cutin.show { animation: cutinRoot 0.95s ease-out both; }
+  #cutin.show { animation: cutinRoot 1.2s ease-out both; }
   #cutin-band { position:absolute; left:-20%; right:-20%; top:32%; height:34%; transform:skewY(-4deg);
     background:linear-gradient(90deg, transparent, rgba(2,6,18,0.88) 18%, rgba(2,6,18,0.88) 82%, transparent);
     border-top:2px solid var(--cutin-col,#22d3ee); border-bottom:2px solid var(--cutin-col,#22d3ee); }
   #cutin-img { position:absolute; right:6%; bottom:8%; height:88%; filter:drop-shadow(0 0 26px var(--cutin-col,#22d3ee)); }
-  #cutin.show #cutin-img { animation: cutinImg 0.95s cubic-bezier(.16,1.2,.3,1) both; }
+  #cutin.show #cutin-img { animation: cutinImg 1.2s cubic-bezier(.16,1.2,.3,1) both; }
   #cutin-txt { position:absolute; left:7%; top:40%; transform:skewX(-8deg); }
-  #cutin.show #cutin-txt { animation: cutinTxt 0.95s cubic-bezier(.16,1.2,.3,1) both; }
+  #cutin.show #cutin-txt { animation: cutinTxt 1.2s cubic-bezier(.16,1.2,.3,1) both; }
   #cutin-name { font-size:clamp(30px,6vw,58px); font-weight:900; color:#fff; letter-spacing:2px;
     text-shadow:0 0 18px var(--cutin-col,#22d3ee), 3px 3px 0 rgba(0,0,0,.6); }
   #cutin-skill { font-size:clamp(17px,3.2vw,30px); font-weight:800; color:var(--cutin-col,#22d3ee); letter-spacing:4px; }
@@ -1557,10 +1557,10 @@
       const pyl = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.15, hP, 6), pylonMat.clone());
       pyl.material.transparent = true;
       pyl.position.set(px, hP * 0.46, pz); scene.add(pyl); pylons.push(pyl);
-      const stripM = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+      const stripM = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true });
       const strip = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 12, 6), stripM);
       strip.position.set(Math.cos(ang) * 20.1, 6.2, Math.sin(ang) * 20.1);
-      scene.add(strip); conduitMats.push(stripM);
+      scene.add(strip); conduitMats.push(stripM); pylons.push(strip);
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff3344 }));
       beacon.position.set(px, hP - 0.2, pz); scene.add(beacon); beaconMeshes.push(beacon);
     }
@@ -1633,6 +1633,7 @@
     if (heroRig) scene.remove(heroRig.root);
     heroRig = buildHero3D(hid, wepId, wLv);
     scene.add(heroRig.root);
+    { const ci=document.getElementById('cutin-img'); if(ci && typeof SPRITE_DATA!=='undefined') ci.src=SPRITE_DATA[hid+'-front']; }
     heroGhosts.forEach(g => {
       if (g.plane) {
         g.mat.map = charTexture(`assets/${hid}-back.webp`);
@@ -2137,7 +2138,7 @@
         (w.triBolt ? [-1.5, 0, 1.5] : [0]).forEach(ox => spawn3DOrb(pp, { x:bt.x+rx*ox, y:bt.y, z:bt.z+rz*ox }, new THREE.Color(player.effColor).getHex(), 38, w.triBolt?0.58:1.05, false, 0.36, 'bolt'));
       }
     } else if (slot === 'atk2') {
-      camSwing = (Math.random() > 0.5 ? 1 : -1) * 1.9; camZoom = Math.max(camZoom, 1.15);
+      camSwing = (Math.random() > 0.5 ? 1 : -1) * 1.35; camZoom = Math.max(camZoom, 1.15);
       player.lunge = 1.05;
       if (id === 'kai') { triggerHeroAtkAnim('spinSlash', 0.28, 1, true, player.effColor); playSfx('swing','blade'); spawnScreenSlash(0.05, player.effColor, 1.5); spawn3DOrb(pp, bt, 0x22d3ee, 42, 1.95, false, 0.95, 'crescent'); }
       else if (id === 'nova') { player.lunge = -0.7; triggerHeroAtkAnim('gun', 0.24, 1, false); playSfx('boom'); for(let i=-2;i<=2;i++) spawn3DOrb(pp,{x:bt.x+rx*i*1.2,y:bt.y,z:bt.z+rz*i*1.2},0xff9933,48,0.58,false,0.28,'bolt'); }
@@ -2145,7 +2146,7 @@
       else if (id === 'jin') { triggerHeroAtkAnim('punch', 0.28, 1, true, '#fbbf24'); playSfx('boom'); spawn3DOrb(pp, bt, 0xfbbf24, 40, 2.1, false, 0.85, 'qiWave'); }
       else if (id === 'selena') { triggerHeroAtkAnim('magic', 0.3, 1, false); playSfx('shoot','magic'); boss.slowT = w.iceBoost ? 4.2 : 3.0; spawn3DOrb(pp, bt, 0x38bdf8, 46, w.iceBoost?2.4:1.85, false, 0.72, 'iceLance'); }
     } else if (slot === 'sk1') {
-      camSwing = (Math.random() > 0.5 ? 1 : -1) * 2.4; camZoom = Math.max(camZoom, 1.5); showCutin(id, sDef.name);
+      camSwing = (Math.random() > 0.5 ? 1 : -1) * 1.7; camZoom = Math.max(camZoom, 1.5); showCutin(id, sDef.name);
       player.invuln = 0.48; fovKick = 8;
       spawnHeroGhost(new THREE.Color(player.effColor).getHex());
       if (id === 'nova' || id === 'selena') {
