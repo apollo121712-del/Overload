@@ -1,11 +1,12 @@
-const CACHE_NAME = 'break-overload-v4-5';
+const CACHE_NAME = 'break-overload-v4-6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
   './arena_bg.png',
-  './assets-data.js'
+  './assets-data.js',
+  './kai-data.js'
 ];
 
 self.addEventListener('install', (e) => {
