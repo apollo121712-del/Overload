@@ -11,8 +11,9 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>브레이크: 오버로드 V4.5 · 포토 스프라이트 3D 보스 러시</title>
+<title>브레이크: 오버로드 V4.6 · 카이 3D 관절 액션 보스 러시</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <style>
   :root {
     --bg: #040712;
@@ -360,7 +361,7 @@
   <div id="rotate-overlay">
     <div class="phone-icon"></div>
     <h2 style="font-size:21px;">가로 화면으로 돌려주세요</h2>
-    <p style="font-size:13px; color:var(--muted); max-width:290px;">브레이크: 오버로드 V4.5 풀 3D 보스전은 가로 모드에 최적화되어 있습니다.</p>
+    <p style="font-size:13px; color:var(--muted); max-width:290px;">브레이크: 오버로드 V4.6 풀 3D 보스전은 가로 모드에 최적화되어 있습니다.</p>
     <div style="display:flex; gap:8px;">
       <button class="btn-primary btn-md" onclick="lockLandscapeFullscreen()">가로 전체화면</button>
       <button class="btn-ghost btn-md" onclick="document.body.classList.add('allow-portrait')">그대로 계속</button>
@@ -370,7 +371,7 @@
   <!-- 1. 로딩 -->
   <section id="loading-screen" class="screen bg-cyber active">
     <img class="load-icon" src="./icon.png" alt="아이콘" onerror="this.style.display='none'">
-    <div class="load-kicker">PHOTO SPRITE ENGINE · V4.5</div>
+    <div class="load-kicker">KAI 3D JOINT ACTION · V4.6</div>
     <div class="load-title">BREAK : OVERLOAD</div>
     <div id="load-status" style="font-size:12px; color:#cbd5e1;">포토 스프라이트 &amp; 아레나 엔진 초기화 중...</div>
     <div class="load-bar-wrap"><div id="load-bar" class="load-bar"></div></div>
@@ -385,7 +386,7 @@
         <div class="auth-brand-row">
           <img src="./icon.png" alt="BREAK OVERLOAD" onerror="this.style.display='none'">
           <div>
-            <div class="brand-kicker">PHOTO SPRITE ACTION · V4.5</div>
+            <div class="brand-kicker">KAI 3D JOINT ACTION · V4.6</div>
             <div class="brand-title">브레이크: 오버로드</div>
           </div>
         </div>
@@ -435,7 +436,7 @@
         <div class="preview-wrap" id="preview-wrap">
           <canvas id="previewCanvas"></canvas>
           <div class="preview-label" id="preview-label"></div>
-          <div class="preview-tag">V4.5 · PHOTO SPRITE</div>
+          <div class="preview-tag">V4.6 · KAI 3D</div>
           <div class="preview-hint">↔ 드래그하여 360° 회전</div>
         </div>
         <div class="stat-row" id="hero-stats"></div>
@@ -562,6 +563,7 @@
 </div>
 
 <script src="./assets-data.js"></script>
+<script src="./kai-data.js"></script>
 <script>
 (() => {
   'use strict';
@@ -838,7 +840,7 @@
     mark('bossRig', true, '보이드 아비터 3D 메카 ✓');
     mark('arena', true, ASSETS.arena ? '3D 사이버 아레나 ✓' : '3D 프로시저럴 아레나 ✓');
     document.getElementById('load-bar').style.width = '100%';
-    document.getElementById('load-status').textContent = 'V4.5 포토 스프라이트 엔진 준비 완료!';
+    document.getElementById('load-status').textContent = 'V4.6 카이 3D 관절 액션 준비 완료!';
     document.getElementById('load-skip').style.display = 'inline-block';
     setTimeout(enterAfterLoad, 320);
   }
@@ -1010,7 +1012,7 @@
       box.appendChild(slCard);
     } else {
       const appRow = document.createElement('div'); appRow.className = 'file-row';
-      appRow.innerHTML = `<div><b>📲 브레이크: 오버로드 V4.5 앱 설치</b><div style="font-size:10px; color:#94a3b8;">풀 3D 오프라인 캐시 · 전체화면 홈 아이콘 실행</div></div><button class="btn-install btn-sm" onclick="triggerInstallApp()">설치 안내</button>`;
+      appRow.innerHTML = `<div><b>📲 브레이크: 오버로드 V4.6 앱 설치</b><div style="font-size:10px; color:#94a3b8;">풀 3D 오프라인 캐시 · 전체화면 홈 아이콘 실행</div></div><button class="btn-install btn-sm" onclick="triggerInstallApp()">설치 안내</button>`;
       box.appendChild(appRow);
       [
         ['Three.js r128 WebGL 풀 3D 엔진', engineStatus.three],
@@ -1107,6 +1109,82 @@
     }
   }
 
+
+  /* ===== 카이 3D 모델 (Mixamo 리깅 GLB, base64 내장) ===== */
+  let _kaiBuf = null;
+  function kaiArrayBuffer() {
+    if (_kaiBuf) return _kaiBuf;
+    if (typeof KAI_GLB_B64 === 'undefined') return null;
+    const bin = atob(KAI_GLB_B64);
+    const buf = new ArrayBuffer(bin.length);
+    const u8 = new Uint8Array(buf);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    _kaiBuf = buf;
+    return buf;
+  }
+  function attachKai3D(rig) {
+    if (!window.THREE || !THREE.GLTFLoader) return;
+    const buf = kaiArrayBuffer();
+    if (!buf) return;
+    const grp = new THREE.Group();
+    grp.rotation.y = rig.view === 'front' ? 0 : Math.PI; // 전투: 보스 방향, 로비: 카메라 방향
+    rig.root.add(grp);
+    rig.modelGroup = grp;
+    rig.model = null;
+    new THREE.GLTFLoader().parse(buf.slice(0), '', gltf => {
+      const model = gltf.scene;
+      model.scale.setScalar(rig.height / 1.8 * 100);
+      model.traverse(o => {
+        if (o.isMesh) {
+          o.frustumCulled = false;
+          if (o.material) { o.material.vertexColors = true; o.material.needsUpdate = true; }
+        }
+      });
+      grp.add(model);
+      const mixer = new THREE.AnimationMixer(model);
+      const actions = {};
+      gltf.animations.forEach(clip => { actions[clip.name] = mixer.clipAction(clip); });
+      ['slash', 'hit', 'dying'].forEach(n => {
+        if (actions[n]) { actions[n].setLoop(THREE.LoopOnce); actions[n].clampWhenFinished = true; }
+      });
+      rig.model = { mixer, actions, cur: null, curName: '' };
+      rig.spriteGroup.visible = false;
+      playKaiAnim(rig, 'idle', 0);
+    }, err => { console.warn('Kai 3D load failed, sprite fallback', err); });
+  }
+  function playKaiAnim(rig, name, fade = 0.18, timeScale = 1) {
+    const m = rig.model;
+    if (!m || !m.actions[name] || m.curName === name) return;
+    const next = m.actions[name];
+    next.reset(); next.setEffectiveTimeScale(timeScale); next.setEffectiveWeight(1);
+    if (m.cur) { next.crossFadeFrom(m.cur, fade, false); }
+    next.play();
+    m.cur = next; m.curName = name;
+  }
+  function updateKai3D(rig, st, dt) {
+    const m = rig.model;
+    if (!m) return;
+    const dead = st.hp !== undefined && st.hp <= 0;
+    if (dead) playKaiAnim(rig, 'dying', 0.12);
+    else if (rig.atkAnimT > 0) {
+      // 공격 지속시간에 맞춰 slash 클립 속도 조절
+      const dur = m.actions.slash ? m.actions.slash.getClip().duration : 2;
+      playKaiAnim(rig, 'slash', 0.06, dur / Math.max(0.3, rig.atkAnimDur * 2.2));
+    }
+    else if ((st.hitFlash || 0) > 0.55) playKaiAnim(rig, 'hit', 0.05);
+    else if (st.walkAmt > 0.08 && st.grounded && !(st.slideT > 0))
+      playKaiAnim(rig, st.walkAmt > 0.55 ? 'running' : 'walking', 0.15, 0.8 + st.walkAmt * 0.5);
+    else playKaiAnim(rig, 'idle', 0.25);
+    // 원샷 클립이 끝나면 상태 재평가 허용
+    if (m.cur && (m.curName === 'slash' || m.curName === 'hit') && !m.cur.isRunning()) m.curName = '';
+    m.mixer.update(dt);
+    // 피격 플래시 (모델 머티리얼 emissive)
+    const fl = st.hitFlash || 0;
+    rig.modelGroup.traverse(o => {
+      if (o.isMesh && o.material && o.material.emissive) o.material.emissive.setRGB(fl * 0.7, fl * 0.08, fl * 0.08);
+    });
+  }
+
   /* 영웅 스프라이트 리그 (view: 'back' 전투 / 'front' 로비) */
   function buildHero3D(hid, wepId, wLv = 0, view = 'back') {
     const h = HEROES[hid];
@@ -1168,7 +1246,7 @@
     auraLight.position.set(0, height * 0.65, 0.9);
     root.add(auraLight);
 
-    return {
+    const rig = {
       hid, root, spriteGroup, plane, spriteMat, planeB, matB, baseAspect, weaponGlow, weaponRing, baseRing,
       views: {
         front: { path: `assets/${hid}-front.webp`, aspect: SPRITE_ASPECT[hid] },
@@ -1181,6 +1259,8 @@
       walkPhase: 0, atkAnimT: 0, atkAnimDur: 0.24, atkStyle: 'slash', atkDir: 1, atkStep: 0,
       slashAlpha: 0
     };
+    if (hid === 'kai') attachKai3D(rig);
+    return rig;
   }
 
   /* 영웅 스프라이트 모션 — 바운스·기울기·스쿼시·회전으로 액션 표현 */
@@ -1195,15 +1275,17 @@
     if (isWalk) rig.walkPhase += dt * (11.0 * (st.speed || 1));
     else rig.walkPhase += dt * 2.5;
 
+    const has3D = !!(rig.model && rig.hid === 'kai');
+    if (has3D) updateKai3D(rig, st, dt);
     // 이동 방향에 따라 앞/뒤/옆모습 전환 (로비 앞모습 고정)
-    if (rig.view === 'back') {
+    if (!has3D && rig.view === 'back') {
       if (isSlide) setSpriteView(rig, 'side', (st.slideSide || 1) < 0);
       else if (isAtk) setSpriteView(rig, 'back', false);
       else if (isWalk && Math.abs(st.moveX || 0) > Math.abs(st.moveY || 0) * 0.85 && Math.abs(st.moveX || 0) > 0.25)
         setSpriteView(rig, 'side', (st.moveX || 0) < 0);
       else setSpriteView(rig, 'back', false);
     }
-    updateSpriteFade(rig, dt);
+    if (!has3D) updateSpriteFade(rig, dt);
     // 착지 스쿼시
     if (st.grounded && !rig.wasGrounded) rig.landSquash = 1;
     rig.wasGrounded = !!st.grounded;
@@ -1257,6 +1339,7 @@
     }
 
     if (rig.landSquash > 0) { scaleY *= 1 - rig.landSquash * 0.16; scaleX *= 1 + rig.landSquash * 0.13; }
+    if (has3D) { bobY = 0; tiltZ = isSlide ? (st.slideSide || 1) * 0.35 : 0; tiltX = 0; scaleX = 1; scaleY = 1; lungeZ = 0; spinY = 0; }
     const g = rig.spriteGroup;
     g.position.y = dampVal(g.position.y, bobY, sp, dt);
     g.position.z = dampVal(g.position.z, lungeZ, sp * 1.4, dt);
@@ -1267,6 +1350,7 @@
     g.rotation.y = spinY + (isWalk ? Math.sin(rig.walkPhase) * 0.09 : Math.sin(time * 1.9) * 0.055);
     g.scale.x = dampVal(g.scale.x, scaleX, sp, dt);
     g.scale.y = dampVal(g.scale.y, scaleY, sp, dt);
+    if (has3D && rig.modelGroup) rig.modelGroup.rotation.z = dampVal(rig.modelGroup.rotation.z, tiltZ, sp, dt);
 
     // 피격 플래시 / 오버클럭 틴트
     const fl = st.hitFlash || 0;
@@ -1738,6 +1822,7 @@
     heroRig.atkAnimDur = dur;
     heroRig.atkAnimT = dur;
     heroRig.atkDir = dir;
+    if (heroRig.model && heroRig.model.curName === 'slash') heroRig.model.curName = '';
     if (showSlash) {
       heroRig.slashAlpha = 1.0;
       heroRig.slashGroup.rotation.set((Math.random() - 0.5) * 0.4, dir > 0 ? -0.9 : 0.9, (Math.random() - 0.5) * 0.6);
@@ -1834,7 +1919,7 @@
     document.getElementById('hud-hero-name').style.color = h.color;
     document.getElementById('pause-ov').classList.remove('show');
     document.getElementById('result-ov').classList.remove('show');
-    showBanner('VOID ARBITER · V4.5', 1.35);
+    showBanner('VOID ARBITER · V4.6', 1.35);
     lastTs = performance.now();
     if (!rafId) rafId = requestAnimationFrame(gameLoop);
   };
